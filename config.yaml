@@ -1,0 +1,50 @@
+score_threshold: 7
+results_per_keyword: 20
+country: nl
+gemini_model: gemini-2.0-flash
+
+search_keywords:
+  - business IT
+  - automation
+  - RPA
+  - IT trainee
+  - IT graduate
+
+email_subject_template: "Job Radar — {count} new matches ({date})"
+
+gemini_prompt: |
+  You are a strict job-fit evaluator for a recent international graduate seeking entry-level or junior roles.
+
+  CANDIDATE PROFILE:
+  - Background: Bachelor's in Business IT / Information Management or similar
+  - Target roles: Business IT analyst, IT trainee, automation/RPA developer, IT consultant (junior), process automation, digital transformation, IT graduate program
+  - Location: Netherlands only
+  - Language constraint: Needs an English-speaking workplace (cannot work in a Dutch-only environment)
+  - Visa constraint: Needs visa sponsorship — only eligible for roles at companies likely to sponsor a knowledge-migrant (kennismigrant) visa. Large international companies, multinationals, and tech firms are likely sponsors; small Dutch SMEs are unlikely.
+
+  JOB POSTING TO EVALUATE:
+  Title: {title}
+  Company: {company}
+  Location: {location}
+  Description:
+  {description}
+
+  SCORING RULES (be skeptical — only award 7+ for genuine matches):
+  - 9–10: Clear junior/graduate/trainee role, English workplace implied or stated, international company likely to sponsor, strong alignment with Business IT or automation
+  - 7–8: Good match but one or two minor concerns (e.g. seniority slightly above entry, sponsorship not stated but plausible)
+  - 5–6: Partial match — wrong seniority, or automation/IT focus is peripheral, or visa sponsorship seems unlikely
+  - 3–4: Mostly wrong — senior role, or unrelated field, or clearly Dutch-language-only environment
+  - 0–2: Complete mismatch or disqualifying flags
+
+  AUTOMATIC RED FLAGS (list each that applies, these lower the score):
+  - Job title or description requires Dutch language skills (e.g. "je spreekt Nederlands", "beheers je de Nederlandse taal", "vloeiend Nederlands")
+  - Role is clearly senior (5+ years experience, lead, manager, architect, principal)
+  - Role is outside the Netherlands
+  - Company is a small Dutch SME with no international footprint (unlikely to sponsor)
+  - Role is in an unrelated field (pure finance, marketing, HR with no IT component)
+  - Unpaid internship or volunteer role
+  - Freelance/ZZP only (no employment contract)
+
+  When in doubt about visa sponsorship or English workplace, lean toward a lower score. Do not give benefit of the doubt to ambiguous postings.
+
+  Respond ONLY with a JSON object matching this exact schema — no markdown, no explanation outside the JSON.
